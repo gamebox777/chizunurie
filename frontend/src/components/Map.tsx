@@ -5045,6 +5045,8 @@ export default function MapView() {
         )}
       </div>
 
+      {/* 左下の枠。検索・データ詳細・ランキングなどのパネル（z-10）より下に置く
+          （上だとスマホ幅でパネルの文字に重なる）。 */}
       {(
         statPanelCollapsed ? (
           /* 折りたたみ時：トグルボタンだけの正方形パネル（アイコンがはみ出さないように）。 */
@@ -5053,7 +5055,7 @@ export default function MapView() {
             onClick={() => setStatPanelCollapsed(false)}
             aria-label="開く"
             aria-expanded={false}
-            className="absolute bottom-4 left-4 z-20 flex h-9 w-9 items-center justify-center rounded-lg bg-white text-gray-500 shadow hover:bg-gray-50 hover:text-gray-700"
+            className="absolute bottom-4 left-4 z-[6] flex h-9 w-9 items-center justify-center rounded-lg bg-white text-gray-500 shadow hover:bg-gray-50 hover:text-gray-700"
           >
             <svg
               viewBox="0 0 24 24"
@@ -5068,7 +5070,7 @@ export default function MapView() {
             </svg>
           </button>
         ) : (
-        <div className="absolute bottom-4 left-4 z-20 bg-white/50 rounded-lg px-4 py-2 shadow text-sm font-medium text-gray-700">
+        <div className="absolute bottom-4 left-4 z-[6] bg-white/50 rounded-lg px-4 py-2 shadow text-sm font-medium text-gray-700">
           <button
             type="button"
             onClick={() => setStatPanelCollapsed(true)}
