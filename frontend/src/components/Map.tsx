@@ -426,6 +426,13 @@ function classifyMuniCell(
   return null;
 }
 
+// CARTO の地図画像。2026-09-25 から鍵が無いと「API KEY REQUIRED」の透かしが入る。
+// 鍵はブラウザから見える前提の物で、ビルド時に NEXT_PUBLIC_CARTO_KEY から埋め込む。
+const CARTO_KEY = process.env.NEXT_PUBLIC_CARTO_KEY;
+const CARTO_TILE_URL =
+  'https://basemaps.cartocdn.com/rastertiles/voyager_nolabels/{z}/{x}/{y}.png' +
+  (CARTO_KEY ? `?key=${encodeURIComponent(CARTO_KEY)}` : '');
+
 // 国土地理院の住所検索API（キー不要・日本の地名/住所→経緯度・市区町村〜町丁目の細かさ）
 const GEOCODE_URL = 'https://msearch.gsi.go.jp/address-search/AddressSearch';
 
@@ -2620,7 +2627,7 @@ export default function MapView() {
       // 陸地判定の queryRenderedFeatures 用としてのみ残す（見た目はこのラスターが担う）。
       map.addSource('world-basemap', {
         type: 'raster',
-        tiles: ['https://basemaps.cartocdn.com/rastertiles/voyager_nolabels/{z}/{x}/{y}.png'],
+        tiles: [CARTO_TILE_URL],
         tileSize: 256,
         maxzoom: 19,
         attribution:

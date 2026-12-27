@@ -9,10 +9,10 @@ Keywords 100 (comma-separated total) / Description 4000 / What's New 4000.
 ## App name (max 30 chars)
 
 ```
-Color the Map
+Color the Map - Chizu Nurie
 ```
 
-> Alt: `Color the Map - Chizu Nurie`
+> `Color the Map` alone is already taken on the App Store (checked 2026-12-27).
 
 ---
 
@@ -29,7 +29,7 @@ Walk, paint, conquer the map
 ## Promotional text (max 170 chars, updatable anytime without review)
 
 ```
-A territory-style map game you play on foot. Paint your spot with GPS, expand with neighbor & drag painting, track coverage % per city, and climb national & regional rankings!
+A territory-style map game you play on foot. Paint your spot with GPS, expand to neighboring tiles, track coverage % per city, and climb national & regional rankings!
 ```
 
 ---
@@ -39,18 +39,17 @@ A territory-style map game you play on foot. Paint your spot with GPS, expand wi
 ```
 Paint the blank map and conquer Japan. Color the Map is a territory-style map game where you fill the map with ~1km tiles.
 
-Towns you've visited, the area where you live, places you travel to — trace the map to paint them and grow your own personal "painted map." Coverage percentage is tallied automatically for every municipality, so you can see at a glance how much of Tokyo you've painted, or whether your hometown is already at 100%.
+Towns you've visited, the area where you live, places you travel to — paint them and grow your own personal "painted map." Coverage percentage is tallied automatically for every municipality, so you can see at a glance how much of Tokyo you've painted, or whether your hometown is already at 100%.
 
-■ Three ways to paint
+■ Two ways to paint
 - Visit paint: paint the tile where you are right now using GPS. The towns you actually walk through get recorded as you go.
-- Neighbor paint: paint tiles next to ones you've already filled, expanding your area fast.
-- Drag paint: drag across the map with your finger to fill many tiles at once.
+- Neighbor paint: paint tiles next to ones you've already filled, expanding your area fast. Drag with your finger to keep painting.
 
 ■ Equal-area ~1km tiles
 City and countryside are painted with the same size tiles, so the game is fair no matter where you live. Japan is covered by one uniform grid, and every tile you fill stays on your map as proof of progress.
 
 ■ Compete on rankings
-Compete by area painted (tile count) on national, prefecture, and country rankings. Paint steadily and climb to the top.
+Compete on tiles painted, GPS visits, municipalities, level and more, with prefecture and country rankings too. Paint steadily and climb to the top.
 
 ■ Points and levels
 Painting costs points, which recover naturally over time. The more you paint, the more experience you earn, leveling up and raising your maximum points. Visiting and painting your real location with GPS is always free.
@@ -83,7 +82,7 @@ map,coloring,territory,walking,GPS,location,Japan,geography,prefecture,city,trav
 ## What's New / Release notes (max 4000 chars)
 
 ```
-First release. Paint all of Japan in ~1km tiles. Includes GPS "Visit paint" for your current location, neighbor and drag painting, per-municipality coverage %, and national & regional rankings.
+First release. Paint all of Japan in ~1km tiles. Includes GPS "Visit paint" for your current location, neighbor painting, per-municipality coverage %, and rankings.
 ```
 
 ---
@@ -97,5 +96,5 @@ First release. Paint all of Japan in ~1km tiles. Includes GPS "Visit paint" for 
 - Support URL (required): https://chizunurie.unitygamebox.com/contact
 - Marketing URL (optional): https://chizunurie.unitygamebox.com
 - Privacy policy URL (required): https://chizunurie.unitygamebox.com/privacy
-- Copyright: 2026 [operator name]
+- Copyright: 2026 gamebox
 - Contact (for App Review, not public): rin7studio@gmail.com

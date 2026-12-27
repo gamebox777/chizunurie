@@ -36,6 +36,7 @@ jobs:
             build_args: |
               BACKEND_URL=http://backend:3001
               NEXT_PUBLIC_BUILD_ID=${{ github.sha }}
+              NEXT_PUBLIC_CARTO_KEY=${{ vars.CARTO_KEY }}
     steps:
       - uses: actions/checkout@v4
 
