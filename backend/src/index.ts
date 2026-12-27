@@ -4,7 +4,7 @@ import { cors } from "hono/cors";
 import { logger } from "hono/logger";
 import { compress } from "hono/compress";
 import { auth } from "./lib/auth.js";
-import { startLogRetention } from "./lib/logRetention.js";
+import { startDataRetention } from "./lib/dataRetention.js";
 import { paintedRouter } from "./routes/painted.js";
 import { pointsRouter } from "./routes/points.js";
 import { adminRouter } from "./routes/admin.js";
@@ -60,5 +60,5 @@ const port = Number(process.env.PORT) || 3001;
 
 serve({ fetch: app.fetch, port }, () => {
   console.log(`backend listening on http://localhost:${port}`);
-  startLogRetention();
+  startDataRetention();
 });

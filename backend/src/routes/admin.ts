@@ -11,6 +11,7 @@ import {
   userPoints,
 } from "../db/schema.js";
 import { ensurePoints } from "../lib/points.js";
+import { deleteUserVisits } from "../lib/siteVisits.js";
 import { jstDateKey } from "../lib/time.js";
 
 // 開発者専用の管理画面（フロントの /admin）向け API。
@@ -313,7 +314,7 @@ adminRouter.delete("/users/:id", async (c) => {
   }
 
   // FK を持たない site_visits の該当行を先に消す。
-  await db.delete(siteVisits).where(eq(siteVisits.visitor, `u:${id}`));
+  await deleteUserVisits(id);
 
   // user 本体を削除（関連テーブルは CASCADE で連鎖削除）。
   const deleted = await db

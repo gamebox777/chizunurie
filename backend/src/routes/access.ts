@@ -6,6 +6,7 @@ import { db } from "../db/index.js";
 import { siteVisits } from "../db/schema.js";
 import { getSessionUser } from "../lib/auth.js";
 import { clientInfo } from "../lib/userlog.js";
+import { userVisitorId } from "../lib/siteVisits.js";
 import { jstDateKey } from "../lib/time.js";
 
 // サイトへのアクセス数をカウントするルート（Next.js の rewrite 経由で
@@ -18,7 +19,7 @@ export const accessRouter = new Hono();
 // 固定長ハッシュだけを保存するので個人情報を残さずユニーク判定だけできる。
 async function visitorId(c: Context): Promise<string> {
   const user = await getSessionUser(c.req.raw).catch(() => null);
-  if (user) return `u:${user.id}`;
+  if (user) return userVisitorId(user.id);
   const { ipAddress, userAgent } = clientInfo(c);
   const hash = createHash("sha256")
     .update(`${ipAddress ?? ""}|${userAgent ?? ""}`)

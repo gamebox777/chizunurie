@@ -6,6 +6,7 @@ import { randomUUID } from "node:crypto";
 import { eq, sql } from "drizzle-orm";
 import { db } from "../db/index.js";
 import * as schema from "../db/schema.js";
+import { deleteUserVisits, mergeUserVisits } from "./siteVisits.js";
 
 // 匿名（ゲスト）→ 本登録/ログイン時のデータ移行。
 // 匿名ユーザーが塗った painted_regions とポイント（user_points）を本ユーザーへ引き継ぐ。
@@ -41,6 +42,8 @@ async function linkAnonymousData(anonId: string, newId: string): Promise<void> {
         .set({ userId: newId })
         .where(eq(schema.userPoints.userId, anonId));
     }
+    // 4. アクセス集計も本ユーザーへ移す（残すと、消えたゲストの行として後で削除される）。
+    await mergeUserVisits(tx, anonId, newId);
   });
 }
 
@@ -88,8 +91,15 @@ export const auth = betterAuth({
     // メール検証コールバックは設けず即時削除する（確認は UI の入力で取る）。user 行を
     // 1 つ消すと session/account/painted_regions/user_logs/user_points が schema の
     // onDelete:"cascade" で連鎖削除される。匿名（ゲスト）ユーザーもそのまま削除できる。
+    // site_visits だけは FK が無いので、削除後に別に消す。失敗しても user は消えているので
+    // エラーにせず、1日1回の掃除（dataRetention.ts）に任せる。
     deleteUser: {
       enabled: true,
+      afterDelete: async (deleted) => {
+        await deleteUserVisits(deleted.id).catch((err) =>
+          console.warn("failed to delete site visits", err)
+        );
+      },
     },
   },
   // 削除など要注意操作に必要なセッションの鮮度。0 にして、ログイン直後でなくても
