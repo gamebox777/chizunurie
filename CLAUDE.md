@@ -402,4 +402,9 @@ better-auth の `user`/`session`/`account`/`verification` に加えて：
   `NSLocationWhenInUseUsageDescription` / `NSLocationAlwaysAndWhenInUseUsageDescription` を
   追加して有効化**（これが無いと `setAllowsBackgroundLocationUpdates(true)` で起動直後に
   アサート＝クラッシュする）。`cap add ios` でプロジェクトを作り直したら再追加すること。
+  **Android は `capacitor.config.ts` の `android.useLegacyBridge: true` が必須**：標準ブリッジ
+  （WebMessageListener）はバックグラウンド約5分で Chromium に凍結され、位置コールバックが
+  JS に届かなくなる（＝5分以降ローカル塗りも保存も止まる）。レガシーブリッジ
+  （evaluateJavascript）は凍結されない。config は cap sync で焼き込まれるため変更後は
+  APK 再ビルドが必要。
 - appId は `jp.chizunurie.app`・ストア素材は `mobile/play-store/`。

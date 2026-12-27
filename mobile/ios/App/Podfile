@@ -1,6 +1,6 @@
 require_relative '../../node_modules/@capacitor/ios/scripts/pods_helpers'
 
-platform :ios, '14.0'
+platform :ios, '15.0'
 use_frameworks!
 
 # workaround to avoid Xcode caching of Pods that requires
@@ -28,4 +28,16 @@ end
 
 post_install do |installer|
   assertDeploymentTarget(installer)
+  # Xcode 27 は iOS 15 未満を対象にした Pod をビルドできない。全 Pod を 15.0 以上にそろえる。
+  # リソース用バンドルは署名しない（チーム未設定のままだと Archive が止まるため）。
+  installer.pods_project.targets.each do |t|
+    t.build_configurations.each do |c|
+      if c.build_settings['IPHONEOS_DEPLOYMENT_TARGET'].to_f < 15.0
+        c.build_settings['IPHONEOS_DEPLOYMENT_TARGET'] = '15.0'
+      end
+      if t.respond_to?(:product_type) && t.product_type == 'com.apple.product-type.bundle'
+        c.build_settings['CODE_SIGNING_ALLOWED'] = 'NO'
+      end
+    end
+  end
 end

@@ -48,16 +48,16 @@ EXTERNAL SOURCES:
     :path: "../../node_modules/@capgo/background-geolocation"
 
 SPEC CHECKSUMS:
-  Capacitor: 05a1e43920a77b2607b6d7502734f70d182b01a8
-  CapacitorApp: 6b89831465d6bc99bc89779b1b7f5327e33011ce
-  CapacitorCommunityKeepAwake: 36e0cfbc6ae293d93f828724e6d5388a5f02ed5a
+  Capacitor: 961efd309ab0e390a8081b63c561186f61a6714d
+  CapacitorApp: f01a913211780e0718dae9750442c3e23f96e106
+  CapacitorCommunityKeepAwake: 05c75aab989f60e621870cf03b24a144a5544c30
   CapacitorCordova: 3a4e0027a89a59421c918d19aee9d6ba1c7a3556
-  CapacitorHaptics: ec024a10130c230743219149c76a02da5cff6aed
-  CapacitorLocalNotifications: ae0b5008877d68731d693156fe21d786d30a4feb
-  CapgoBackgroundGeolocation: fd212cebe9e8981e1dad227c0f7b58266f43546a
+  CapacitorHaptics: 1b145fa83c622e5383a3bac04ea81e2514f0b0f5
+  CapacitorLocalNotifications: 2e3f5b717ec9cd2bd64d93c99a9470941e1c80be
+  CapgoBackgroundGeolocation: 24b2f5555dc6a9c8d2902696da217535236af203
   IronSourceAdQualitySDK: 3723b551e1c0b2d0f026deee385d9ef4b2d41cc8
   UnityAds: 07379b63b1044dcad98b3092319166fd6f2cfda4
 
-PODFILE CHECKSUM: e593658a583ac8b83588b8ad00853a7872ae5a72
+PODFILE CHECKSUM: b5c85dbbef43f95736b5d9908c1d8dc3bbd312e5
 
-COCOAPODS: 1.10.1
+COCOAPODS: 1.16.2

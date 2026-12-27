@@ -81,6 +81,17 @@ const config: CapacitorConfig = {
     // （disallowed_useragent）。Google ログインを WebView 内で完結させるための回避策。
     overrideUserAgent:
       "Mozilla/5.0 (Linux; Android 15; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36",
+    // バックグラウンドGPS塗りに必須。Capacitor 標準のブリッジはプラグインの結果を
+    // WebMessageListener（javaScriptReplyProxy.postMessage）で WebView へ届けるが、この
+    // チャネルはアプリがバックグラウンドに入って約5分で Chromium に凍結され、
+    // @capgo/background-geolocation の位置コールバックが JS に届かなくなる（＝5分以降は
+    // ローカル塗りもサーバー保存も完全に止まる）。レガシーブリッジは evaluateJavascript で
+    // 届けるため凍結されない。@capgo/background-geolocation README 記載の必須設定
+    // （capacitor-community/background-geolocation issue #89 と同件）。
+    useLegacyBridge: true,
+    // 端まで広がる画面の余白は MainActivity が親の枠に付ける。Capacitor に WebView の
+    // マージンを触らせると、UnityAdsPlugin のバナー用 bottomMargin と上書きし合う。
+    adjustMarginsForEdgeToEdge: "disable",
   },
 };
 

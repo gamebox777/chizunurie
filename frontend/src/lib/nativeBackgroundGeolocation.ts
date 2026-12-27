@@ -116,6 +116,11 @@ export async function nativeHttpPostJson(
 
 // プラグインは単一ウォッチ（start/stop）なので、二重 start を防ぐフラグを持つ。
 let active = false;
+// start/stop の直列化チェーン。stop は「active=false を立ててから非同期に plugin.stop() を
+// 待つ」ため、GPSボタンの素早い OFF→ON では native 側がまだ停止処理中に次の start が届き、
+// ALREADY_STARTED で拒否 → JS は開始済みと思い込むが実際は追跡なし（＝バックグラウンドで
+// 一切塗れない）状態に陥る。前の操作の完了を待ってから次を実行して防ぐ。
+let opChain: Promise<unknown> = Promise.resolve();
 
 /**
  * バックグラウンド位置追跡を開始する。届いた位置は onLocation(lng, lat) へ流す
@@ -132,32 +137,42 @@ export async function startNativeBgGeo(opts: {
   const plugin = getPlugin();
   if (!plugin || active) return false;
   active = true;
-  try {
-    await plugin.start(
-      {
-        backgroundTitle: opts.backgroundTitle,
-        backgroundMessage: opts.backgroundMessage,
-        requestPermissions: true,
-        // GPS 取得直後の古い位置は使わない（歩き塗りで過去の場所を誤塗りしない）。
-        stale: false,
-        distanceFilter: opts.distanceFilter ?? 25,
-      },
-      (position, error) => {
-        if (!active) return; // stop 後に残った配信は捨てる
-        if (error) {
-          console.warn("background geolocation error", error);
-          opts.onError?.(error);
-          return;
+  const run = opChain.then(async () => {
+    if (!active) return false; // 待っている間に stop された
+    try {
+      await plugin.start(
+        {
+          backgroundTitle: opts.backgroundTitle,
+          backgroundMessage: opts.backgroundMessage,
+          requestPermissions: true,
+          // GPS 取得直後の古い位置は使わない（歩き塗りで過去の場所を誤塗りしない）。
+          stale: false,
+          distanceFilter: opts.distanceFilter ?? 25,
+        },
+        (position, error) => {
+          if (!active) return; // stop 後に残った配信は捨てる
+          if (error) {
+            console.warn("background geolocation error", error);
+            // NOT_AUTHORIZED（権限拒否・位置情報サービスOFF）は native 側でウォッチが
+            // 始まっていない。active を下ろしておかないと、この後の stopNativeBgGeo が
+            // 「未開始なのに stop」を native へ送ってしまう（プラグインの stop は未開始だと
+            // 誤ってサービスを起動してしまうバグがあり、クラッシュの原因になる）。
+            if (error.code === "NOT_AUTHORIZED") active = false;
+            opts.onError?.(error);
+            return;
+          }
+          if (position) opts.onLocation(position.longitude, position.latitude, position.accuracy);
         }
-        if (position) opts.onLocation(position.longitude, position.latitude, position.accuracy);
-      }
-    );
-    return true;
-  } catch (e) {
-    console.warn("background geolocation start failed", e);
-    active = false;
-    return false;
-  }
+      );
+      return true;
+    } catch (e) {
+      console.warn("background geolocation start failed", e);
+      active = false;
+      return false;
+    }
+  });
+  opChain = run.catch(() => {});
+  return run;
 }
 
 /** バックグラウンド位置追跡を止める（未開始・Web では何もしない）。 */
@@ -165,9 +180,13 @@ export async function stopNativeBgGeo(): Promise<void> {
   const plugin = getPlugin();
   if (!plugin || !active) return;
   active = false;
-  try {
-    await plugin.stop();
-  } catch (e) {
-    console.warn("background geolocation stop failed", e);
-  }
+  const run = opChain.then(async () => {
+    try {
+      await plugin.stop();
+    } catch (e) {
+      console.warn("background geolocation stop failed", e);
+    }
+  });
+  opChain = run.catch(() => {});
+  return run;
 }
