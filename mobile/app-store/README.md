@@ -51,6 +51,11 @@ node build-graphics.mjs     # graphics/screenshots/ 以下を全部作り直す�
 - アイコンは生成せず、実機の `ios/.../AppIcon.appiconset/AppIcon-512@2x.png`（1024×1024・
   アルファ無し）を `graphics/icon/icon-1024.png` にコピーして使う。
 
+### 本物の画面のスクリーンショット（App Store に入れたのはこちら）
+
+- 画像：`graphics/screenshots-real/`（iPhone 6.3 型・iPad 13 型、日英各 5 枚）
+- 撮り直し：`tools/real-shots/README.md`
+
 ### 実機の本物スクショに差し替えたいとき
 
 - Xcode のシミュレータ（iPhone 16 Pro Max = 6.9型 / iPad Pro 13型）で本番URLを開き
