@@ -7,7 +7,7 @@ const CONTACT_EMAIL = "rin7studio@gmail.com";
 export const metadata: Metadata = {
   title: "プライバシーポリシー｜ちずぬりえ",
   description:
-    "GPS 白地図ぬりつぶしゲーム「ちずぬりえ」のプライバシーポリシー。取得する情報（アカウント情報・位置情報・プレイデータ）、Cookie、Google Analytics・Google 広告の利用、データの保持と削除について説明します。Privacy Policy of Chizunurie.",
+    "GPS 白地図ぬりつぶしゲーム「ちずぬりえ」のプライバシーポリシー。取得する情報（アカウント情報・位置情報・プレイデータ）、Cookie、Google Analytics・Google 広告・Unity Ads の利用、データの保持と削除について説明します。Privacy Policy of Chizunurie.",
   robots: { index: true, follow: true },
 };
 
@@ -34,6 +34,7 @@ function JaContent() {
             ：「GPS塗り」機能を利用する場合に限り、利用者の明示的な許可のもとで端末の位置情報を
             取得します。取得した位置情報は「どのマス（約1km四方の区画）を塗ったか」の判定に
             使用し、サーバーには<strong>塗ったマスの識別子と関連する記録</strong>を保存します。
+            最後に塗った場所、または最後に GPS で確認した場所の緯度経度も保存します。
             位置情報の利用はブラウザ・端末の設定からいつでも拒否できます（GPS を使わなくても
             手動塗りでプレイできます）。
           </li>
@@ -43,14 +44,15 @@ function JaContent() {
           </li>
           <li>
             <strong>操作ログ</strong>
-            ：ログイン、GPS 利用、検索などのアプリ内の操作イベント。不正利用の防止と
-            サービス改善のために記録します。
+            ：ログイン、GPS 利用、検索などのアプリ内の操作イベントと、そのときの IP アドレス、
+            ブラウザ・端末の情報、GPS 利用時の緯度経度。不正利用の防止とサービス改善のために
+            記録します。
           </li>
           <li>
             <strong>アクセス情報</strong>
             ：アクセス数の集計のため、IP アドレスとブラウザ情報（User-Agent）から生成した
-            ハッシュ値（元の値に復元できない形式）を日次で記録します。IP アドレスそのものは
-            保存しません。
+            ハッシュ値を日次で記録します。ログイン中（ゲストを含む）は、代わりに利用者の
+            識別子を使います。この集計の記録には IP アドレスそのものは保存しません。
           </li>
         </ul>
       </section>
@@ -98,12 +100,26 @@ function JaContent() {
       </section>
 
       <section className="mt-8">
-        <h2 className="text-lg font-bold">5. 広告の配信（Google 広告）</h2>
+        <h2 className="text-lg font-bold">5. 広告の配信（Google 広告・Unity Ads）</h2>
         <p className="mt-3">
           本サービスは、Google などの第三者配信事業者による広告（動画リワード広告等）を
           掲載することがあります。第三者配信事業者は、Cookie 等を使用して、利用者の本サービスや
           他のウェブサイトへの過去のアクセス情報に基づく広告（パーソナライズド広告）を
           配信することがあります。
+        </p>
+        <p className="mt-3">
+          スマートフォンのアプリでは、Unity Technologies の Unity Ads による広告を表示します。
+          Unity Ads は、端末の識別子、おおよその地域、広告の表示・操作の情報を取得することが
+          あります。詳細は
+          <a
+            href="https://unity.com/legal/game-player-and-app-user-privacy-policy"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-blue-600 underline"
+          >
+            Unity のプライバシーポリシー
+          </a>
+          をご確認ください。
         </p>
         <ul className="mt-3 list-disc space-y-2 pl-6">
           <li>
@@ -141,7 +157,12 @@ function JaContent() {
         </p>
         <ul className="mt-3 list-disc space-y-1 pl-6 text-sm">
           <li>Google LLC（認証・アクセス解析・広告配信）</li>
-          <li>国土地理院（住所表示のための逆ジオコーディング。地図上の座標が送信されます）</li>
+          <li>Unity Technologies（アプリの広告配信）</li>
+          <li>CARTO（地図画像の配信）</li>
+          <li>
+            国土地理院（住所の表示と地名の検索。地図上の座標と検索した言葉が送信されます）
+          </li>
+          <li>OpenStreetMap（海外の地名の検索。検索した言葉が送信されます）</li>
         </ul>
       </section>
 
@@ -154,7 +175,7 @@ function JaContent() {
             アカウント削除ページ
           </Link>
           からいつでも行えます。削除されるデータ・保持されるデータの詳細も同ページに記載しています。
-          法令対応・不正防止のために保持が必要なログは、目的の範囲で最長12か月保持した後に削除します。
+          操作ログは、記録から最長12か月保持した後に自動で削除します。
         </p>
       </section>
 
@@ -193,7 +214,7 @@ function JaContent() {
         </p>
       </section>
 
-      <p className="mt-10 text-sm text-gray-500">制定日：2026年6月10日</p>
+      <p className="mt-10 text-sm text-gray-500">制定日：2026年6月10日／改定日：2026年12月27日</p>
     </>
   );
 }
@@ -219,7 +240,8 @@ function EnContent() {
             <strong>Location (GPS)</strong>: only when you use the GPS-painting feature, and only
             with your explicit permission, we read your device&rsquo;s location. It is used to
             determine which cell (an area roughly 1 km square) you painted, and the server stores{" "}
-            <strong>the identifiers of painted cells and related records</strong>. You can refuse
+            <strong>the identifiers of painted cells and related records</strong>. It also stores the
+            coordinates of the last place you painted or the last place confirmed by GPS. You can refuse
             location access at any time in your browser or device settings (the game is fully
             playable with manual painting only).
           </li>
@@ -229,12 +251,14 @@ function EnContent() {
           </li>
           <li>
             <strong>Activity logs</strong>: in-app events such as login, GPS use and search,
-            recorded to prevent abuse and improve the Service.
+            together with your IP address, browser and device information, and your coordinates
+            when GPS is in use, recorded to prevent abuse and improve the Service.
           </li>
           <li>
             <strong>Access statistics</strong>: to count visits, we record a daily hash derived
-            from your IP address and browser information (User-Agent) in a form that cannot be
-            reversed. The IP address itself is not stored.
+            from your IP address and browser information (User-Agent). While you are signed in
+            (including as a guest), your user identifier is used instead. The IP address itself is
+            not stored in these statistics.
           </li>
         </ul>
       </section>
@@ -281,11 +305,25 @@ function EnContent() {
       </section>
 
       <section className="mt-8">
-        <h2 className="text-lg font-bold">5. Advertising (Google ads)</h2>
+        <h2 className="text-lg font-bold">5. Advertising (Google ads and Unity Ads)</h2>
         <p className="mt-3">
           The Service may show ads served by third-party vendors such as Google (including rewarded
           video ads). Third-party vendors may use cookies to serve ads based on your prior visits
           to this and other websites (personalized advertising).
+        </p>
+        <p className="mt-3">
+          The mobile app shows ads through Unity Ads, provided by Unity Technologies. Unity Ads may
+          collect device identifiers, your approximate region, and information about ad views and
+          interactions. See{" "}
+          <a
+            href="https://unity.com/legal/game-player-and-app-user-privacy-policy"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-blue-600 underline"
+          >
+            Unity&rsquo;s privacy policy
+          </a>{" "}
+          for details.
         </p>
         <ul className="mt-3 list-disc space-y-2 pl-6">
           <li>
@@ -324,10 +362,13 @@ function EnContent() {
         </p>
         <ul className="mt-3 list-disc space-y-1 pl-6 text-sm">
           <li>Google LLC (authentication, analytics, advertising)</li>
+          <li>Unity Technologies (advertising in the app)</li>
+          <li>CARTO (map image delivery)</li>
           <li>
-            Geospatial Information Authority of Japan (reverse geocoding for address display; map
-            coordinates are sent)
+            Geospatial Information Authority of Japan (address display and place search; map
+            coordinates and search terms are sent)
           </li>
+          <li>OpenStreetMap (search for places outside Japan; search terms are sent)</li>
         </ul>
       </section>
 
@@ -339,9 +380,8 @@ function EnContent() {
           <Link href="/delete-account" className="text-blue-600 underline">
             account deletion page
           </Link>
-          , which also details what is deleted and what is retained. Logs that must be kept for
-          legal compliance or fraud prevention are retained for up to 12 months within that scope
-          and then deleted.
+          , which also details what is deleted and what is retained. Activity logs are kept for up
+          to 12 months after they are recorded and then deleted automatically.
         </p>
       </section>
 
@@ -381,7 +421,7 @@ function EnContent() {
         </p>
       </section>
 
-      <p className="mt-10 text-sm text-gray-500">Established: June 10, 2026</p>
+      <p className="mt-10 text-sm text-gray-500">Established: June 10, 2026 / Revised: December 27, 2026</p>
     </>
   );
 }
